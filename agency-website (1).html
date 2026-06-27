@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CH Web Studio — AI-Powered Websites for Local Business</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand: #BFAA8C;
+    --linen: #D1C0A8;
+    --cream: #E8DED1;
+    --walnut: #A0816C;
+    --gold: #C8AD7E;
+    --ink: #1E1A14;
+    --ink-soft: #3A3028;
+    --muted: #7A6B5A;
+    --white: #FAF8F5;
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--ff-body);
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(250,248,245,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(191,170,140,0.2);
+    transition: all 0.3s ease;
+  }
+  .nav-logo {
+    font-family: var(--ff-display);
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--walnut); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 400; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink); color: var(--white);
+    padding: 0.6rem 1.4rem; border-radius: 2px;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--walnut); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem 5rem 4rem;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--walnut);
+    font-weight: 500; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--walnut);
+  }
+  .hero-headline {
+    font-family: var(--ff-display);
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1.0; font-weight: 900;
+    letter-spacing: -0.03em; color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero-headline em {
+    font-style: italic; color: var(--walnut);
+  }
+  .hero-sub {
+    font-size: 1.1rem; line-height: 1.65;
+    color: var(--muted); font-weight: 300;
+    max-width: 440px; margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    background: var(--ink); color: var(--white);
+    padding: 0.9rem 2rem; border-radius: 2px;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--walnut); transform: translateY(-2px); }
+  .btn-ghost {
+    color: var(--ink); font-size: 0.85rem; font-weight: 400;
+    letter-spacing: 0.03em; text-decoration: none;
+    border-bottom: 1px solid var(--sand);
+    padding-bottom: 2px; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--walnut); border-color: var(--walnut); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--cream);
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; left: -40px; top: 0; bottom: 0; width: 80px;
+    background: var(--white);
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+    z-index: 1;
+  }
+
+  /* BEFORE/AFTER COMPARISON */
+  .comparison-wrap {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 3rem 3rem 3rem 4rem;
+  }
+  .comparison {
+    position: relative; width: 100%; max-width: 480px;
+    border-radius: 8px; overflow: hidden;
+    box-shadow: 0 32px 80px rgba(30,26,20,0.18);
+    user-select: none;
+    aspect-ratio: 4/3;
+  }
+  .comparison-before, .comparison-after {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+  }
+  .comparison-before {
+    background: #F2F2F2;
+  }
+  .comparison-after {
+    clip-path: inset(0 50% 0 0);
+    transition: clip-path 0.02s;
+    background: var(--cream);
+  }
+
+  /* FAKE WEBSITE: BEFORE (messy) */
+  .fake-before {
+    padding: 10px;
+    font-family: var(--ff-body);
+    flex: 1; overflow: hidden;
+  }
+  .fake-nav-old {
+    background: #003366;
+    padding: 8px 10px;
+    display: flex; gap: 6px; align-items: center;
+    flex-wrap: wrap; margin-bottom: 4px;
+  }
+  .fake-nav-old span {
+    color: #fff; font-size: 9px;
+    padding: 2px 6px; cursor: pointer;
+    white-space: nowrap;
+  }
+  .fake-body-old { padding: 6px; }
+  .fake-marquee {
+    background: #FFFF00; color: #CC0000;
+    font-size: 8px; padding: 3px;
+    overflow: hidden; white-space: nowrap;
+    font-weight: bold; letter-spacing: 0.5px;
+  }
+  .fake-cols-old {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px; margin-top: 6px;
+  }
+  .fake-col-old {
+    background: #DDEEFF;
+    border: 1px solid #99AABB;
+    padding: 5px; font-size: 7px; color: #333;
+    text-align: center;
+  }
+  .fake-col-old strong { display: block; color: #003366; font-size: 8px; margin-bottom: 2px; }
+  .fake-table-old {
+    width: 100%; margin-top: 6px;
+    border-collapse: collapse; font-size: 7px;
+  }
+  .fake-table-old td {
+    border: 1px solid #999;
+    padding: 3px 4px; background: #F5F5DC;
+    color: #444;
+  }
+  .fake-table-old tr:nth-child(even) td { background: #FFFACD; }
+  .fake-banner-old {
+    background: #CC0000; color: white;
+    font-size: 8px; text-align: center;
+    padding: 4px; margin-top: 5px;
+    font-weight: bold; letter-spacing: 1px;
+  }
+  .fake-sidebar-old {
+    float: right; width: 28%;
+    border: 2px dashed #999;
+    padding: 4px; font-size: 7px; color: #666;
+    margin-left: 4px; margin-bottom: 4px;
+    text-align: center;
+  }
+
+  /* FAKE WEBSITE: AFTER (clean) */
+  .fake-after {
+    flex: 1; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .fake-nav-new {
+    background: var(--ink);
+    padding: 10px 14px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .fake-logo-new {
+    color: var(--gold); font-size: 10px;
+    font-family: var(--ff-display);
+    font-weight: 700; letter-spacing: 0.02em;
+  }
+  .fake-links-new { display: flex; gap: 10px; }
+  .fake-links-new span {
+    color: rgba(255,255,255,0.7); font-size: 7px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .fake-hero-new {
+    background: var(--cream);
+    padding: 16px 14px;
+    flex: 1;
+  }
+  .fake-tag-new {
+    font-size: 6px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--walnut);
+    margin-bottom: 6px; display: block;
+  }
+  .fake-h1-new {
+    font-family: var(--ff-display);
+    font-size: 16px; font-weight: 900; line-height: 1.1;
+    color: var(--ink); margin-bottom: 6px;
+    letter-spacing: -0.03em;
+  }
+  .fake-h1-new em { color: var(--walnut); font-style: italic; }
+  .fake-p-new { font-size: 7px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+  .fake-btn-new {
+    background: var(--ink); color: white;
+    font-size: 6px; padding: 5px 10px;
+    display: inline-block; letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .fake-cards-new {
+    display: flex; gap: 6px; margin-top: 10px;
+  }
+  .fake-card-new {
+    flex: 1; background: white;
+    border-radius: 4px; padding: 7px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  .fake-card-icon { font-size: 12px; margin-bottom: 3px; }
+  .fake-card-title { font-size: 7px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .fake-card-desc { font-size: 6px; color: var(--muted); line-height: 1.4; }
+
+  .comparison-divider {
+    position: absolute; top: 0; bottom: 0;
+    left: 50%; width: 2px;
+    background: white;
+    cursor: ew-resize;
+    z-index: 10;
+    transform: translateX(-50%);
+  }
+  .divider-handle {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 36px; height: 36px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--ink);
+    cursor: ew-resize;
+  }
+  .comparison-label {
+    position: absolute; top: 14px;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 2px;
+    pointer-events: none; z-index: 5;
+  }
+  .label-before { left: 14px; background: rgba(0,0,0,0.5); color: white; }
+  .label-after { right: 14px; background: var(--ink); color: var(--cream); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--ink);
+    padding: 1.5rem 4rem;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .stat {
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    padding: 0.5rem 1rem;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--ff-display);
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--gold); line-height: 1;
+    letter-spacing: -0.02em;
+    display: block; margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-size: 0.72rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,255,255,0.5);
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 6rem 4rem; }
+  .section-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--walnut);
+    font-weight: 500; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-eyebrow::before {
+    content: ''; display: block;
+    width: 24px; height: 1px; background: var(--walnut);
+  }
+  .section-headline {
+    font-family: var(--ff-display);
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -0.02em; color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; line-height: 1.7;
+    color: var(--muted); font-weight: 300;
+    max-width: 560px;
+  }
+
+  /* PROBLEM SECTION */
+  .problem {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .problem-list { list-style: none; margin-top: 2rem; }
+  .problem-list li {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem 0;
+    border-top: 1px solid rgba(191,170,140,0.3);
+  }
+  .problem-list li:last-child { border-bottom: 1px solid rgba(191,170,140,0.3); }
+  .problem-icon {
+    font-size: 1.2rem; margin-top: 2px; flex-shrink: 0;
+    width: 36px; height: 36px;
+    background: var(--sand);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .problem-text strong {
+    display: block; font-size: 0.95rem; font-weight: 500;
+    color: var(--ink); margin-bottom: 0.2rem;
+  }
+  .problem-text span {
+    font-size: 0.85rem; color: var(--muted); line-height: 1.5;
+  }
+  .problem-right { position: relative; }
+  .problem-quote {
+    font-family: var(--ff-display);
+    font-size: 1.6rem; font-style: italic;
+    line-height: 1.4; color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+  }
+  .problem-quote::before {
+    content: '"';
+    font-size: 5rem; line-height: 0;
+    vertical-align: -2rem;
+    color: var(--sand);
+    font-family: var(--ff-display);
+    margin-right: 0.2rem;
+  }
+  .attribution {
+    font-size: 0.8rem; color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* SERVICES */
+  .services { background: var(--white); }
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3.5rem;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1.5px;
+    background: rgba(191,170,140,0.3);
+    border: 1.5px solid rgba(191,170,140,0.3);
+    overflow: hidden;
+  }
+  .service-card {
+    background: var(--white); padding: 2.5rem 2rem;
+    transition: background 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card:hover { background: var(--cream); }
+  .service-num {
+    font-family: var(--ff-display);
+    font-size: 3rem; font-weight: 900;
+    color: rgba(191,170,140,0.25);
+    line-height: 1;
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    letter-spacing: -0.04em;
+  }
+  .service-icon {
+    width: 44px; height: 44px;
+    background: var(--cream); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; margin-bottom: 1.5rem;
+    transition: background 0.25s;
+  }
+  .service-card:hover .service-icon { background: var(--sand); }
+  .service-name {
+    font-size: 1.1rem; font-weight: 500;
+    color: var(--ink); margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+  .service-desc {
+    font-size: 0.875rem; line-height: 1.65;
+    color: var(--muted); font-weight: 300;
+  }
+  .service-tag {
+    margin-top: 1.5rem;
+    font-size: 0.7rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--walnut);
+    font-weight: 500;
+  }
+
+  /* PROCESS */
+  .process {
+    background: var(--ink); color: var(--white);
+    position: relative; overflow: hidden;
+  }
+  .process .section-eyebrow { color: var(--gold); }
+  .process .section-eyebrow::before { background: var(--gold); }
+  .process .section-headline { color: var(--white); }
+  .process .section-sub { color: rgba(255,255,255,0.55); }
+  .process-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 4rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .process-step {
+    padding: 2.5rem 1.5rem 2.5rem 0;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+  }
+  .process-step:last-child { border-right: none; padding-right: 0; }
+  .process-step::before {
+    content: attr(data-step);
+    font-family: var(--ff-display);
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    font-weight: 400; color: var(--gold); opacity: 0.6;
+    display: block; margin-bottom: 1.25rem;
+  }
+  .process-step-name {
+    font-size: 1rem; font-weight: 500;
+    color: var(--white); margin-bottom: 0.75rem;
+  }
+  .process-step-desc {
+    font-size: 0.82rem; line-height: 1.65;
+    color: rgba(255,255,255,0.45); font-weight: 300;
+  }
+  .process-connector {
+    position: absolute; top: 2.5rem; right: -1px;
+    width: 8px; height: 8px;
+    background: var(--gold); border-radius: 50%;
+    transform: translateX(50%);
+  }
+  .process-step:last-child .process-connector { display: none; }
+
+  /* 5-step process grid */
+  .process-grid-5 { grid-template-columns: repeat(5, 1fr); }
+  @media (max-width: 900px) { .process-grid-5 { grid-template-columns: 1fr 1fr; } }
+
+  .process-book-link {
+    display: inline-block; margin-top: 1rem;
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.05em; color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(200,173,126,0.4);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .process-book-link:hover { border-color: var(--gold); }
+
+  /* BOOKING SECTION */
+  .booking-section {
+    background: var(--white);
+    padding: 6rem 4rem;
+    border-top: 1px solid rgba(191,170,140,0.25);
+  }
+  .booking-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .booking-details { margin: 2.5rem 0; display: flex; flex-direction: column; gap: 1.25rem; }
+  .booking-detail-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .booking-detail-icon {
+    font-size: 1.2rem; width: 36px; height: 36px;
+    background: var(--cream); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 14px;
+  }
+  .booking-detail-item strong {
+    display: block; font-size: 0.9rem; font-weight: 500;
+    color: var(--ink); margin-bottom: 0.1rem;
+  }
+  .booking-detail-item span { font-size: 0.82rem; color: var(--muted); }
+  .booking-contact-alt {
+    font-size: 0.82rem; color: var(--muted); line-height: 1.8;
+    margin-top: 2rem;
+  }
+  .booking-contact-alt a {
+    color: var(--walnut); text-decoration: none; font-weight: 500;
+  }
+  .booking-contact-alt a:hover { text-decoration: underline; }
+
+  /* FORM CARD */
+  .booking-form-card {
+    background: var(--cream);
+    border-radius: 8px; padding: 2.5rem;
+    border: 1px solid rgba(191,170,140,0.3);
+  }
+  .booking-form-title {
+    font-family: var(--ff-display);
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 0.4rem;
+    letter-spacing: -0.02em;
+  }
+  .booking-form-sub {
+    font-size: 0.85rem; color: var(--muted);
+    margin-bottom: 1.75rem; line-height: 1.5;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  .form-label {
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .form-input {
+    background: var(--white); border: 1px solid rgba(191,170,140,0.4);
+    border-radius: 3px; padding: 0.65rem 0.85rem;
+    font-size: 0.875rem; color: var(--ink);
+    font-family: var(--ff-body);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none; width: 100%;
+  }
+  .form-input:focus {
+    border-color: var(--walnut);
+    box-shadow: 0 0 0 3px rgba(160,129,108,0.12);
+  }
+  .form-input::placeholder { color: rgba(122,107,90,0.5); }
+  .form-textarea { min-height: 80px; resize: vertical; }
+  select.form-input { cursor: pointer; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A0816C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 0.85rem center;
+    padding-right: 2.5rem;
+  }
+  .booking-submit {
+    width: 100%; background: var(--ink); color: var(--white);
+    border: none; border-radius: 3px;
+    padding: 0.9rem; font-size: 0.875rem;
+    font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; cursor: pointer;
+    font-family: var(--ff-body);
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+  .booking-submit:hover { background: var(--walnut); transform: translateY(-1px); }
+  .booking-submit:active { transform: translateY(0); }
+
+  /* SUCCESS STATE */
+  .booking-success {
+    text-align: center; padding: 2rem 1rem;
+  }
+  .success-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--walnut); color: white;
+    font-size: 1.5rem; display: flex;
+    align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+  .success-title {
+    font-family: var(--ff-display);
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 0.75rem;
+  }
+  .success-msg {
+    font-size: 0.875rem; line-height: 1.65;
+    color: var(--muted); margin-bottom: 1rem;
+  }
+  .success-contact { font-size: 0.82rem; color: var(--muted); }
+  .success-contact a { color: var(--walnut); text-decoration: none; }
+
+  @media (max-width: 900px) {
+    .booking-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .booking-section { padding: 4rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* TEAM */
+  .team { background: var(--cream); }
+  .team-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 2rem; margin-top: 3.5rem;
+  }
+  .team-card {
+    background: var(--white);
+    border-radius: 4px; overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .team-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px rgba(30,26,20,0.1);
+  }
+  .team-photo {
+    height: 260px; position: relative;
+    overflow: hidden;
+    background: var(--sand);
+    display: flex; align-items: flex-end; justify-content: flex-end;
+    padding: 1rem;
+  }
+  .team-initials {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--ff-display);
+    font-size: 5rem; font-weight: 900;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: -0.05em;
+  }
+  .team-badge {
+    position: relative; z-index: 1;
+    background: var(--ink); color: var(--gold);
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 500;
+    padding: 0.35rem 0.75rem; border-radius: 2px;
+  }
+  .team-info { padding: 1.5rem; }
+  .team-name {
+    font-family: var(--ff-display);
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 0.25rem;
+    letter-spacing: -0.02em;
+  }
+  .team-role {
+    font-size: 0.78rem; color: var(--walnut);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    font-weight: 500; margin-bottom: 0.75rem;
+  }
+  .team-bio {
+    font-size: 0.85rem; line-height: 1.65;
+    color: var(--muted); font-weight: 300;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--sand);
+    text-align: center; padding: 7rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: 'CLEAR PATH';
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    font-family: var(--ff-display);
+    font-size: 18vw; font-weight: 900; color: rgba(255,255,255,0.18);
+    letter-spacing: -0.05em; white-space: nowrap;
+    pointer-events: none;
+  }
+  .cta-section .section-eyebrow { justify-content: center; }
+  .cta-section .section-eyebrow::before { display: none; }
+  .cta-headline {
+    font-family: var(--ff-display);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 900; line-height: 1.05;
+    letter-spacing: -0.03em; color: var(--ink);
+    margin: 1rem 0 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .cta-headline em { font-style: italic; color: var(--walnut); }
+  .cta-sub {
+    font-size: 1rem; color: var(--ink-soft);
+    max-width: 500px; margin: 0 auto 2.5rem;
+    line-height: 1.65; font-weight: 300;
+    position: relative; z-index: 1;
+  }
+  .cta-actions {
+    display: flex; gap: 1rem;
+    justify-content: center; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .btn-dark {
+    background: var(--ink); color: var(--white);
+    padding: 1rem 2.5rem; font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; text-decoration: none;
+    border-radius: 2px; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-dark:hover { background: var(--walnut); transform: translateY(-2px); }
+  .btn-light {
+    background: transparent; color: var(--ink);
+    padding: 1rem 2rem; font-size: 0.9rem;
+    font-weight: 400; letter-spacing: 0.04em;
+    text-decoration: none; border-radius: 2px;
+    border: 1px solid rgba(30,26,20,0.3);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-light:hover { border-color: var(--ink); background: rgba(30,26,20,0.05); }
+  .email-display {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.8rem; color: var(--muted);
+    margin-top: 1.5rem; position: relative; z-index: 1;
+  }
+  .email-display a { color: var(--walnut); text-decoration: none; }
+  .email-display a:hover { text-decoration: underline; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 2.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo {
+    font-family: var(--ff-display);
+    font-size: 1rem; font-weight: 700;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-text {
+    font-size: 0.75rem; color: rgba(255,255,255,0.35);
+    letter-spacing: 0.03em;
+  }
+
+  /* MOBILE */
+  .hamburger { display: none; }
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 3rem 1.5rem 2rem; }
+    .hero-right { display: none; }
+    .stats-bar { grid-template-columns: 1fr 1fr; padding: 2rem 1.5rem; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 1rem; }
+    section { padding: 4rem 1.5rem; }
+    .problem { grid-template-columns: 1fr; gap: 2rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-grid, .process-grid-5 { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .services-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .cta-section { padding: 4rem 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; animation-delay: 0.1s; }
+  .hero-headline { animation: fadeUp 0.6s ease both; animation-delay: 0.2s; }
+  .hero-sub { animation: fadeUp 0.6s ease both; animation-delay: 0.3s; }
+  .hero-actions { animation: fadeUp 0.6s ease both; animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">CH Web<span>Studio</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a free audit</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">AI-Powered Web Studio · Sydney</p>
+    <h1 class="hero-headline">Your website<br>shouldn't<br><em>confuse</em><br>customers.</h1>
+    <p class="hero-sub">We fix the cluttered, hard-to-navigate websites that are quietly costing local businesses sales — combining AI, code, and marketing strategy to build something your customers actually love.</p>
+
+  </div>
+  <div class="hero-right">
+    <div class="comparison-wrap">
+      <div class="comparison" id="comparison">
+        <!-- BEFORE -->
+        <div class="comparison-before">
+          <div class="fake-before">
+            <div class="fake-nav-old">
+              <span>HOME</span><span>ABOUT US</span><span>PRODUCTS</span><span>GALLERY</span><span>CONTACT US</span><span>FAQ</span><span>BLOG</span><span>SITEMAP</span>
+            </div>
+            <div class="fake-body-old">
+              <div class="fake-marquee">★ WELCOME TO OUR WEBSITE — BEST PRICES IN TOWN — CALL NOW 0400 000 000 — SPECIAL OFFERS ★</div>
+              <div style="display:flex; gap:4px; margin-top:5px;">
+                <div class="fake-sidebar-old">
+                  <div style="background:#FFFF00; font-size:8px; font-weight:bold; color:#CC0000; padding:2px; margin-bottom:4px;">⚡ SALE ⚡</div>
+                  <div style="font-size:6px; color:#666; margin-bottom:3px;">Click here for offers!</div>
+                  <div style="font-size:6px; color:#666; margin-bottom:3px;">Newsletter signup</div>
+                  <div style="font-size:6px; color:#666;">★★★★★ Reviews</div>
+                </div>
+                <div style="flex:1">
+                  <div class="fake-cols-old">
+                    <div class="fake-col-old"><strong>PRODUCT A</strong>Buy now click here for best deal available today limited time</div>
+                    <div class="fake-col-old"><strong>PRODUCT B</strong>Special offer don't miss out hurry while stocks last</div>
+                    <div class="fake-col-old"><strong>SERVICE C</strong>Call us for pricing details contact via form below</div>
+                  </div>
+                  <table class="fake-table-old">
+                    <tr><td>Mon</td><td>9–5pm</td><td>Open</td></tr>
+                    <tr><td>Tue</td><td>9–5pm</td><td>Open</td></tr>
+                    <tr><td>Wed</td><td>9–5pm</td><td>Open</td></tr>
+                  </table>
+                </div>
+              </div>
+              <div class="fake-banner-old">UNDER CONSTRUCTION — MORE CONTENT COMING SOON!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AFTER -->
+        <div class="comparison-after" id="after-panel">
+          <div class="fake-after">
+            <div class="fake-nav-new">
+              <span class="fake-logo-new">Botanica</span>
+              <div class="fake-links-new">
+                <span>Shop</span><span>Story</span><span>Visit</span>
+              </div>
+            </div>
+            <div class="fake-hero-new">
+              <span class="fake-tag-new">Artisan Florist · Newtown</span>
+              <div class="fake-h1-new">Flowers that<br>tell your <em>story.</em></div>
+              <p class="fake-p-new">Same-day delivery across Sydney. Fresh arrangements, seasonal blooms, and bespoke event styling.</p>
+              <span class="fake-btn-new">Shop Now</span>
+              <div class="fake-cards-new">
+                <div class="fake-card-new">
+                  <div class="fake-card-icon">🌸</div>
+                  <div class="fake-card-title">Same-day delivery</div>
+                  <div class="fake-card-desc">Order before 1pm</div>
+                </div>
+                <div class="fake-card-new">
+                  <div class="fake-card-icon">✦</div>
+                  <div class="fake-card-title">Bespoke events</div>
+                  <div class="fake-card-desc">Weddings & corporate</div>
+                </div>
+                <div class="fake-card-new">
+                  <div class="fake-card-icon">📍</div>
+                  <div class="fake-card-title">Visit us</div>
+                  <div class="fake-card-desc">123 King St, Newtown</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LABELS -->
+        <span class="comparison-label label-before">Before</span>
+        <span class="comparison-label label-after">After</span>
+
+        <!-- DIVIDER -->
+        <div class="comparison-divider" id="divider">
+          <div class="divider-handle">⇄</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num">38%</span>
+    <span class="stat-label">Of users leave a confusing website in under 15 seconds</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">4 yrs</span>
+    <span class="stat-label">Combined coding experience</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">AI-led</span>
+    <span class="stat-label">Every build starts with data, not guesswork</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">2 wks</span>
+    <span class="stat-label">Typical time from brief to launch</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem" id="about">
+  <div class="problem-left">
+    <p class="section-eyebrow">The problem we solve</p>
+    <h2 class="section-headline">Good businesses, buried by bad websites.</h2>
+    <ul class="problem-list">
+      <li>
+        <div class="problem-icon">🧭</div>
+        <div class="problem-text">
+          <strong>Navigation that loses customers</strong>
+          <span>Too many menus, no clear path — visitors leave before they find what they need.</span>
+        </div>
+      </li>
+      <li>
+        <div class="problem-icon">📵</div>
+        <div class="problem-text">
+          <strong>Sites that don't work on phones</strong>
+          <span>Over 60% of local searches happen on mobile. If your site isn't built for it, you're invisible.</span>
+        </div>
+      </li>
+      <li>
+        <div class="problem-icon">🐌</div>
+        <div class="problem-text">
+          <strong>Slow, outdated, and costing you rankings</strong>
+          <span>Google penalises slow sites. Every second of load time costs you customers and search position.</span>
+        </div>
+      </li>
+      <li>
+        <div class="problem-icon">🔇</div>
+        <div class="problem-text">
+          <strong>No clear call to action</strong>
+          <span>Visitors don't know what to do next. No booking link, no clear contact — so they don't bother.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="problem-right">
+    <p class="problem-quote">I had no idea my website was driving customers away. They fixed it in two weeks.</p>
+    <p class="attribution">— Sarah T., local business owner</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div>
+      <p class="section-eyebrow">What we do</p>
+      <h2 class="section-headline">Two things,<br>done exceptionally well.</h2>
+    </div>
+    <p class="section-sub">We don't try to be everything to everyone. We specialise in exactly what local businesses need most.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <div class="service-icon">⚡</div>
+      <h3 class="service-name">Web Design & Build</h3>
+      <p class="service-desc">Clean, fast, mobile-first websites built from scratch. We handle everything — design, code, copywriting, and launch. No templates. No cookie-cutter results.</p>
+      <p class="service-tag">From $500</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <div class="service-icon">🤖</div>
+      <h3 class="service-name">AI-Powered Optimisation</h3>
+      <p class="service-desc">We use AI to analyse how your customers actually behave on your site — then rebuild navigation, layout, and copy around what converts, not what looks nice.</p>
+      <p class="service-tag">Included in every build</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <p class="section-eyebrow">How it works</p>
+  <h2 class="section-headline">From messy to<br>market-ready in 2 weeks.</h2>
+  <p class="section-sub">We've built a tight process so there's no confusion, no endless revisions, and no surprise costs.</p>
+  <div class="process-grid process-grid-5">
+    <div class="process-step" data-step="STEP 01">
+      <div class="process-connector"></div>
+      <h3 class="process-step-name">Free Website Audit</h3>
+      <p class="process-step-desc">We review your existing site using AI tools and UX principles, then send you a clear breakdown of what's losing you customers.</p>
+    </div>
+    <div class="process-step" data-step="STEP 02">
+      <div class="process-connector"></div>
+      <h3 class="process-step-name">Free Demo</h3>
+      <p class="process-step-desc">Before you spend a cent, we build you a free demo of what your new website could look like. No obligation — just so you can see the difference for yourself.</p>
+      <a href="#booking" class="process-book-link" onclick="showBooking()">Book a demo call →</a>
+    </div>
+    <div class="process-step" data-step="STEP 03">
+      <div class="process-connector"></div>
+      <h3 class="process-step-name">Strategy Session</h3>
+      <p class="process-step-desc">A 30-minute call to understand your business, your customers, and your goals — then we propose a clear scope and fixed price.</p>
+    </div>
+    <div class="process-step" data-step="STEP 04">
+      <div class="process-connector"></div>
+      <h3 class="process-step-name">Design & Build</h3>
+      <p class="process-step-desc">We design, write, and build your new website. You see a live preview after 7 days and give one round of feedback before launch.</p>
+    </div>
+    <div class="process-step" data-step="STEP 05">
+      <h3 class="process-step-name">Launch & Handover</h3>
+      <p class="process-step-desc">We go live, set up analytics, and walk you through how to make simple updates yourself. You own everything — no lock-in contracts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING PAGE -->
+<section class="booking-section" id="booking">
+  <div class="booking-inner">
+    <div class="booking-left">
+      <p class="section-eyebrow" style="color: var(--walnut);">Free demo call</p>
+      <h2 class="section-headline">See your new website<br>before you commit.</h2>
+      <p class="section-sub">We'll build a free demo of what your website could look like — then walk you through it on a short call. No cost, no pressure, no catch.</p>
+      <div class="booking-details">
+        <div class="booking-detail-item">
+          <span class="booking-detail-icon">⏱</span>
+          <div>
+            <strong>20 minutes</strong>
+            <span>Quick, focused, no fluff</span>
+          </div>
+        </div>
+        <div class="booking-detail-item">
+          <span class="booking-detail-icon">💻</span>
+          <div>
+            <strong>Via Google Meet or phone</strong>
+            <span>Whatever suits you</span>
+          </div>
+        </div>
+        <div class="booking-detail-item">
+          <span class="booking-detail-icon">🎁</span>
+          <div>
+            <strong>100% free of charge</strong>
+            <span>No obligation whatsoever</span>
+          </div>
+        </div>
+      </div>
+      <p class="booking-contact-alt">Prefer to just reach out directly?<br>
+        <a href="mailto:ch.web.studios@gmail.com">ch.web.studios@gmail.com</a> &nbsp;·&nbsp;
+        <a href="tel:+61450116918">0450 116 918</a>
+      </p>
+    </div>
+    <div class="booking-right">
+      <div class="booking-form-card">
+        <h3 class="booking-form-title">Book your free demo</h3>
+        <p class="booking-form-sub">Fill in your details and we'll confirm a time within 24 hours.</p>
+        <div class="booking-form" id="bookingForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Your name</label>
+              <input type="text" class="form-input" id="bookName" placeholder="Jane Smith">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Business name</label>
+              <input type="text" class="form-input" id="bookBusiness" placeholder="Smith & Co.">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email address</label>
+            <input type="email" class="form-input" id="bookEmail" placeholder="jane@yourbusiness.com.au">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone number</label>
+            <input type="tel" class="form-input" id="bookPhone" placeholder="0400 000 000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your website (if you have one)</label>
+            <input type="url" class="form-input" id="bookUrl" placeholder="www.yourbusiness.com.au">
+          </div>
+          <div class="form-group">
+            <label class="form-label">What do you want to improve?</label>
+            <textarea class="form-input form-textarea" id="bookMessage" placeholder="e.g. It's hard to navigate, doesn't work on phones, looks outdated..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred time to chat</label>
+            <select class="form-input" id="bookTime">
+              <option value="">Select a time window...</option>
+              <option>Weekday morning (9am – 12pm)</option>
+              <option>Weekday afternoon (12pm – 5pm)</option>
+              <option>Weekday evening (5pm – 7pm)</option>
+              <option>Weekend — flexible</option>
+            </select>
+          </div>
+          <button class="booking-submit" onclick="submitBooking()">Request my free demo</button>
+        </div>
+        <div class="booking-success" id="bookingSuccess" style="display:none;">
+          <div class="success-icon">✓</div>
+          <h3 class="success-title">You're booked in!</h3>
+          <p class="success-msg">Thanks — we'll be in touch within 24 hours to confirm your call time. Keep an eye on your inbox.</p>
+          <p class="success-contact">Questions in the meantime? <a href="mailto:ch.web.studios@gmail.com">ch.web.studios@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <p class="section-eyebrow">The team</p>
+  <h2 class="section-headline">Two specialists.<br>One shared obsession.</h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-photo" style="background: #C4B09A;">
+        <span class="team-initials" style="color:rgba(255,255,255,0.25)">H</span>
+        <span class="team-badge">Co-Founder</span>
+      </div>
+      <div class="team-info">
+        <h3 class="team-name">Hudson</h3>
+        <p class="team-role">Lead Developer</p>
+        <p class="team-bio">Full-stack developer with a focus on performance, accessibility, and sites that load fast on any device. Hudson builds what the AI and strategy decide — properly.</p>
+        <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--walnut); font-weight: 500;"><a href="tel:+61450116918" style="color: var(--walnut); text-decoration: none;">📞 0450 116 918</a></p>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-photo" style="background: #B09080;">
+        <span class="team-initials" style="color:rgba(255,255,255,0.25)">C</span>
+        <span class="team-badge">Co-Founder</span>
+      </div>
+      <div class="team-info">
+        <h3 class="team-name">Chase</h3>
+        <p class="team-role">Marketing & Strategy</p>
+        <p class="team-bio">Marketing specialist who translates your business goals into a website structure that speaks to your customers — not at them. Strategy first, always.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <p class="section-eyebrow">Ready to grow?</p>
+  <h2 class="cta-headline">Your best customer is<br>searching for you <em>right now.</em></h2>
+  <p class="cta-sub">Start with a free, no-obligation website audit. We'll show you exactly what's holding your site back — and what it would take to fix it.</p>
+  <div class="cta-actions">
+    <a href="mailto:ch.web.studios@gmail.com" class="btn-dark">Get your free audit</a>
+    <a href="tel:+61450116918" class="btn-light">Or call us directly</a>
+  </div>
+  <p class="email-display">Prefer email? <a href="mailto:ch.web.studios@gmail.com">ch.web.studios@gmail.com</a></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">CH Web<span>Studio</span></span>
+  <p class="footer-text">© 2025 CH Web Studio — Sydney, Australia. Websites for local businesses that mean business.</p>
+</footer>
+
+<script>
+  const comparison = document.getElementById('comparison');
+  const afterPanel = document.getElementById('after-panel');
+  const divider = document.getElementById('divider');
+  let dragging = false;
+
+  function updatePosition(x) {
+    const rect = comparison.getBoundingClientRect();
+    let pct = Math.max(5, Math.min(95, ((x - rect.left) / rect.width) * 100));
+    divider.style.left = pct + '%';
+    afterPanel.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+  }
+
+  divider.addEventListener('mousedown', e => { dragging = true; e.preventDefault(); });
+  document.addEventListener('mouseup', () => { dragging = false; });
+  document.addEventListener('mousemove', e => { if (dragging) updatePosition(e.clientX); });
+
+  divider.addEventListener('touchstart', e => { dragging = true; e.preventDefault(); });
+  document.addEventListener('touchend', () => { dragging = false; });
+  document.addEventListener('touchmove', e => {
+    if (dragging && e.touches[0]) updatePosition(e.touches[0].clientX);
+  });
+
+  function showBooking() {
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function submitBooking() {
+    const name = document.getElementById('bookName').value.trim();
+    const business = document.getElementById('bookBusiness').value.trim();
+    const email = document.getElementById('bookEmail').value.trim();
+    const phone = document.getElementById('bookPhone').value.trim();
+    const url = document.getElementById('bookUrl').value.trim();
+    const message = document.getElementById('bookMessage').value.trim();
+    const time = document.getElementById('bookTime').value.trim();
+
+    if (!name || !email || !phone) {
+      alert('Please fill in your name, email, and phone number so we can get back to you.');
+      return;
+    }
+
+    const subject = encodeURIComponent('New Demo Booking — CH Web Studio');
+    const body = encodeURIComponent(
+      'New demo booking request:\n\n' +
+      'Name: ' + name + '\n' +
+      'Business: ' + (business || 'Not provided') + '\n' +
+      'Email: ' + email + '\n' +
+      'Phone: ' + phone + '\n' +
+      'Website: ' + (url || 'None') + '\n' +
+      'Preferred time: ' + (time || 'Not specified') + '\n\n' +
+      'What they want to improve:\n' + (message || 'Not provided')
+    );
+
+    window.location.href = 'mailto:ch.web.studios@gmail.com?subject=' + subject + '&body=' + body;
+
+    setTimeout(() => {
+      document.getElementById('bookingForm').style.display = 'none';
+      document.getElementById('bookingSuccess').style.display = 'block';
+    }, 500);
+  }
+
+  setTimeout(() => {
+    let pct = 50;
+    const sweep = setInterval(() => {
+      pct -= 1.5;
+      updatePosition(comparison.getBoundingClientRect().left + (comparison.offsetWidth * pct / 100));
+      if (pct <= 20) clearInterval(sweep);
+    }, 20);
+  }, 1400);
+</script>
+
+</body>
+</html>
